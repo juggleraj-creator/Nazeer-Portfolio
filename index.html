@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Nazeer | Senior Medical Coder</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@700&family=Antic&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS (via CDN for standalone JS conversion since npm is missing) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        highlight: '#C3E41D',
+                        darkBg: 'hsl(0, 0%, 0%)',
+                        darkText: 'hsl(0, 0%, 100%)',
+                        lightBg: 'hsl(0, 0%, 98%)',
+                        lightText: 'hsl(0, 0%, 10%)'
+                    },
+                    fontFamily: {
+                        fira: ['"Fira Code"', 'monospace'],
+                        antic: ['"Antic"', 'sans-serif'],
+                        inter: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="transition-colors duration-300 bg-lightBg text-lightText dark:bg-darkBg dark:text-darkText font-inter antialiased overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-6 py-6">
+        <nav class="flex items-center justify-between max-w-screen-2xl mx-auto">
+            <!-- Menu Button -->
+            <div class="relative">
+                <button id="menuBtn" class="p-2 transition-colors duration-300 z-50 text-neutral-500 hover:text-black dark:hover:text-white" aria-label="Toggle menu">
+                    <i class="fas fa-bars fa-lg w-8 h-8 flex items-center justify-center transition-transform duration-300" id="menuIcon"></i>
+                </button>
+
+                <!-- Dropdown Menu -->
+                <div id="dropdownMenu" class="absolute top-full left-0 w-[200px] md:w-[240px] shadow-2xl mt-2 ml-4 p-4 rounded-lg z-[100] transition-opacity duration-300 opacity-0 pointer-events-none bg-lightBg dark:bg-darkBg border border-gray-200 dark:border-gray-800">
+                    <a href="#home" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300" data-highlight="true">HOME</a>
+                    <a href="#about" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300">ABOUT</a>
+                    <a href="#experience" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300">EXPERIENCE</a>
+                    <a href="#education" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300">EDUCATION</a>
+                    <a href="#certifications" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300">CERTIFICATIONS</a>
+                    <a href="#projects" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300">CASE STUDIES</a>
+                    <a href="#contact" class="menu-item block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300">CONTACT</a>
+                </div>
+            </div>
+
+            <!-- Signature -->
+            <div class="text-3xl md:text-4xl" style="font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;">
+                Nazeer
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="themeToggle" class="relative w-16 h-8 rounded-full hover:opacity-80 transition-opacity bg-neutral-200 dark:bg-neutral-800" aria-label="Toggle theme">
+                <div id="themeKnob" class="absolute top-1 left-1 w-6 h-6 rounded-full transition-transform duration-300 bg-neutral-900 dark:bg-white translate-x-0 dark:translate-x-8"></div>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="home" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+        
+        <!-- Centered Main Title -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-full px-4 flex flex-col items-center z-10">
+            <div class="relative text-center select-none w-full max-w-full">
+                <!-- First Name BlurText -->
+                <div id="heroText1" class="font-fira font-bold text-[40px] sm:text-[70px] md:text-[100px] lg:text-[130px] xl:text-[160px] leading-[0.9] tracking-tighter uppercase justify-center whitespace-nowrap text-highlight inline-flex flex-wrap"></div>
+                
+                <!-- Last Name BlurText -->
+                <div id="heroText2" class="font-fira font-bold text-[40px] sm:text-[70px] md:text-[100px] lg:text-[130px] xl:text-[160px] leading-[0.9] tracking-tighter uppercase justify-center whitespace-nowrap text-highlight inline-flex flex-wrap mt-2 md:-mt-2"></div>
+            </div>
+        </div>
+
+        <!-- Tagline below hero -->
+        <div class="absolute bottom-16 sm:bottom-20 md:bottom-24 lg:bottom-32 left-1/2 -translate-x-1/2 w-full px-6 z-10 w-full text-center">
+            <div id="heroTagline" class="font-antic text-[16px] sm:text-[18px] md:text-[22px] text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300 inline-flex flex-wrap justify-center max-w-2xl mx-auto"></div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})" class="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-10 group" aria-label="Scroll down">
+            <i class="fas fa-chevron-down text-2xl md:text-3xl text-neutral-500 group-hover:text-black dark:group-hover:text-white transition-colors duration-300 animate-bounce"></i>
+        </button>
+    </main>
+
+    <!-- Content Sections (Below Hero) -->
+    
+    <!-- About Section -->
+    <section id="about" class="min-h-screen py-24 px-6 md:px-12 max-w-screen-xl mx-auto flex flex-col justify-center">
+        <h2 class="font-fira text-4xl md:text-6xl font-bold mb-12 text-highlight">ABOUT<span class="text-lightText dark:text-darkText">.</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-lg md:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed font-antic">
+            <div class="space-y-6">
+                <p>
+                    I am an experienced <strong class="text-lightText dark:text-darkText font-bold">Senior Medical Coding Specialist</strong> with robust expertise in multi-specialty medical coding, healthcare documentation review, and revenue cycle optimization.
+                </p>
+                <p>
+                    My passion lies in bridging clinical documentation with accurate financial reimbursement by applying strict <strong class="text-lightText dark:text-darkText font-bold">ICD-10, CPT, and HCPCS</strong> coding compliance standards.
+                </p>
+            </div>
+            <div class="space-y-6">
+                <!-- Core Skills Tags -->
+                <h3 class="text-2xl font-bold text-lightText dark:text-darkText mb-4 font-inter">Core Expertise</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm font-medium hover:border-highlight transition-colors">ICD-10-CM Coding</span>
+                    <span class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm font-medium hover:border-highlight transition-colors">CPT & HCPCS</span>
+                    <span class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm font-medium hover:border-highlight transition-colors">E/M Coding</span>
+                    <span class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm font-medium hover:border-highlight transition-colors">Revenue Cycle</span>
+                    <span class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm font-medium hover:border-highlight transition-colors">HIPAA Compliance</span>
+                    <span class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-full text-sm font-medium hover:border-highlight transition-colors">Clinical Audits</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="min-h-screen py-24 px-6 md:px-12 max-w-screen-xl mx-auto flex flex-col justify-center border-t border-gray-200 dark:border-gray-800">
+        <h2 class="font-fira text-4xl md:text-6xl font-bold mb-16 text-highlight">EXPERIENCE<span class="text-lightText dark:text-darkText">.</span></h2>
+        
+        <div class="space-y-16">
+            <!-- Job 1 -->
+            <div class="group">
+                <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                    <h3 class="text-2xl md:text-3xl font-bold font-inter group-hover:text-highlight transition-colors">Senior Medical Coder</h3>
+                    <span class="text-neutral-500 font-fira mt-2 md:mt-0">2023 — Present</span>
+                </div>
+                <h4 class="text-xl text-neutral-400 mb-6 font-antic">Vee Technologies Pvt Ltd</h4>
+                <ul class="list-disc list-inside space-y-3 text-lg text-neutral-600 dark:text-neutral-400 font-antic max-w-4xl">
+                    <li>Perform accurate medical coding for Evaluation & Management (E/M) services.</li>
+                    <li>Review physician documentation and assign appropriate ICD-10 and CPT codes.</li>
+                    <li>Ensure compliance with medical coding standards and healthcare regulations to reduce claim denials.</li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="group">
+                <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                    <h3 class="text-2xl md:text-3xl font-bold font-inter group-hover:text-highlight transition-colors">Pharmacist</h3>
+                    <span class="text-neutral-500 font-fira mt-2 md:mt-0">2020 — 2023</span>
+                </div>
+                <h4 class="text-xl text-neutral-400 mb-6 font-antic">Thulasi Pharmacy</h4>
+                <ul class="list-disc list-inside space-y-3 text-lg text-neutral-600 dark:text-neutral-400 font-antic max-w-4xl">
+                    <li>Dispensed prescription medicines and managed comprehensive pharmacy inventory systems.</li>
+                    <li>Provided direct medication counseling to improve patient understanding and safety.</li>
+                    <li>Maintained stringent compliance with pharmaceutical safety standards.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="min-h-[80vh] py-24 px-6 md:px-12 max-w-screen-xl mx-auto flex flex-col justify-center border-t border-gray-200 dark:border-gray-800">
+        <h2 class="font-fira text-4xl md:text-6xl font-bold mb-16 text-highlight">EDUCATION<span class="text-lightText dark:text-darkText">.</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Degree -->
+            <div class="p-8 border border-gray-200 dark:border-gray-800 hover:border-highlight dark:hover:border-highlight transition-colors rounded-2xl">
+                <h3 class="text-2xl font-bold mb-2">Diploma in Pharmacy (D.Pharm)</h3>
+                <h4 class="text-lg text-neutral-500 mb-6">Dr. M.G.R University • 2018 - 2020</h4>
+                <p class="text-neutral-600 dark:text-neutral-400 font-antic text-lg">
+                    Focused extensively on Pharmacology, Pharmaceutics, Human Anatomy & Physiology, and Hospital & Clinical Pharmacy practices.
+                </p>
+            </div>
+
+            <!-- Training -->
+            <div class="p-8 border border-gray-200 dark:border-gray-800 hover:border-highlight dark:hover:border-highlight transition-colors rounded-2xl bg-gray-50 dark:bg-zinc-900 border-none">
+                <h3 class="text-2xl font-bold mb-2">Clinical Training Program</h3>
+                <h4 class="text-lg text-neutral-500 mb-6">Government Hospital • 3 Months</h4>
+                <p class="text-neutral-600 dark:text-neutral-400 font-antic text-lg">
+                    Intensive hands-on training covering Hospital Pharmacy Operations, Patient Care, Clinical Documentation, and Healthcare Ethics.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="min-h-[80vh] py-24 px-6 md:px-12 max-w-screen-xl mx-auto flex flex-col justify-center border-t border-gray-200 dark:border-gray-800">
+        <h2 class="font-fira text-4xl md:text-6xl font-bold mb-16 text-highlight">CERTIFICATIONS<span class="text-lightText dark:text-darkText">.</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group p-8 border border-gray-200 dark:border-gray-800 rounded-2xl hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
+                <i class="fas fa-certificate text-3xl text-highlight mb-6"></i>
+                <h3 class="text-xl font-bold font-inter mb-3 group-hover:text-highlight transition-colors">Certified Professional Coder (CPC)</h3>
+                <p class="text-neutral-500 font-antic">AAPC • Mastery of physician-based coding principles, ensuring maximum reimbursement and optimal clinical documentation.</p>
+            </div>
+            <div class="group p-8 border border-gray-200 dark:border-gray-800 rounded-2xl hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
+                <i class="fas fa-shield-alt text-3xl text-highlight mb-6"></i>
+                <h3 class="text-xl font-bold font-inter mb-3 group-hover:text-highlight transition-colors">HIPAA Compliance & Security</h3>
+                <p class="text-neutral-500 font-antic">Exhibiting strict adherence to Federal privacy laws and safeguarding Protected Health Information (PHI) across workflows.</p>
+            </div>
+            <div class="group p-8 border border-gray-200 dark:border-gray-800 rounded-2xl hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
+                <i class="fas fa-users text-3xl text-highlight mb-6"></i>
+                <h3 class="text-xl font-bold font-inter mb-3 group-hover:text-highlight transition-colors">Professional Affiliates</h3>
+                <p class="text-neutral-500 font-antic">Active Member of AAPC & AHIMA • Dedicated to continuous credential maintenance and regulatory updates.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies / Projects Section -->
+    <section id="projects" class="min-h-screen py-24 px-6 md:px-12 max-w-screen-xl mx-auto flex flex-col justify-center border-t border-gray-200 dark:border-gray-800">
+        <div class="mb-16">
+            <h2 class="font-fira text-4xl md:text-6xl font-bold text-highlight mb-4">CASE STUDIES<span class="text-lightText dark:text-darkText">.</span></h2>
+            <p class="text-neutral-500 text-xl font-antic">Strategic initiatives driving revenue integrity, operational efficiency, and clinical alignment.</p>
+        </div>
+        
+        <div class="space-y-12">
+            <!-- Study 1 -->
+            <div class="md:grid md:grid-cols-12 gap-8 items-start hover:-translate-y-1 transition-transform">
+                <div class="col-span-12 md:col-span-4 mb-6 md:mb-0">
+                    <span class="text-sm font-fira font-bold tracking-widest text-highlight uppercase">Audit & Compliance</span>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-4">Revenue Cycle Optimization Project</h3>
+                    <p class="text-lg text-neutral-600 dark:text-neutral-400 font-antic mb-6 leading-relaxed">
+                        Directed a comprehensive retrospective coding audit targeting high-value Evaluation & Management (E/M) claims. By identifying systemic documentation vulnerabilities, achieved a <b>15% reduction in initial claim denials</b>. Spearheaded collaborative training protocols with clinical providers to ensure immediate remediation of CPT and ICD-10 assignment discrepancies.
+                    </p>
+                </div>
+            </div>
+            
+            <hr class="border-gray-200 dark:border-gray-800">
+
+            <!-- Study 2 -->
+            <div class="md:grid md:grid-cols-12 gap-8 items-start hover:-translate-y-1 transition-transform">
+                <div class="col-span-12 md:col-span-4 mb-6 md:mb-0">
+                    <span class="text-sm font-fira font-bold tracking-widest text-highlight uppercase">Quality Assurance</span>
+                </div>
+                <div class="col-span-12 md:col-span-8">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-4">Clinical Documentation Improvement (CDI)</h3>
+                    <p class="text-lg text-neutral-600 dark:text-neutral-400 font-antic mb-6 leading-relaxed">
+                        Architected an interdisciplinary physician feedback program to bridge existing gaps between acute clinical terminology and strict CMS reimbursement guidelines. This initiative propelled organizational coding accuracy scores upward by <b>22% over a six-month timeline</b>, fortifying the facility against external compliance audits and minimizing financial leakage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="min-h-[80vh] py-24 px-6 md:px-12 max-w-screen-xl mx-auto flex flex-col justify-center border-t border-gray-200 dark:border-gray-800">
+        <div class="text-center mb-16">
+            <h2 class="font-fira text-4xl md:text-6xl font-bold mb-4">Let's <span class="text-highlight">Connect</span></h2>
+            <p class="text-neutral-500 text-xl font-antic max-w-2xl mx-auto">
+                Open for remote and onsite opportunities in Medical Coding and Revenue Cycle Management.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 cursor-default">
+            
+            <!-- Email Card -->
+            <div class="group p-8 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-darkBg hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-gray-50 dark:bg-zinc-900 flex items-center justify-center mb-6 group-hover:bg-highlight/10 transition-colors">
+                    <i class="fas fa-envelope text-2xl text-neutral-400 group-hover:text-highlight transition-colors"></i>
+                </div>
+                <h3 class="text-lg font-bold font-inter mb-2">Email Address</h3>
+                <a href="mailto:nazeermohammed2121@gmail.com" class="text-neutral-500 hover:text-highlight transition-colors font-fira text-sm break-all">
+                    nazeermohammed2121@gmail.com
+                </a>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="group p-8 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-darkBg hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-gray-50 dark:bg-zinc-900 flex items-center justify-center mb-6 group-hover:bg-[#25D366]/10 transition-colors">
+                    <i class="fab fa-whatsapp text-3xl text-neutral-400 group-hover:text-[#25D366] transition-colors"></i>
+                </div>
+                <h3 class="text-lg font-bold font-inter mb-2">Phone / WhatsApp</h3>
+                <a href="tel:+918754962496" class="text-neutral-500 hover:text-highlight transition-colors font-fira text-lg mb-3">
+                    +91 8754962496
+                </a>
+                <a href="https://wa.me/918754962496" target="_blank" rel="noopener noreferrer" class="px-5 py-2 mt-auto bg-[#25D366]/10 text-[#25D366] rounded-lg text-sm font-bold font-inter hover:bg-[#25D366] hover:text-white transition-colors flex items-center gap-2">
+                    <i class="fab fa-whatsapp"></i> Message Me
+                </a>
+            </div>
+
+            <!-- Professional Links Card -->
+            <div class="group p-8 border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-darkBg hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-gray-50 dark:bg-zinc-900 flex items-center justify-center mb-6 group-hover:bg-highlight/10 transition-colors">
+                    <i class="fas fa-link text-2xl text-neutral-400 group-hover:text-highlight transition-colors"></i>
+                </div>
+                <h3 class="text-lg font-bold font-inter mb-2">Social & Resume</h3>
+                <div class="flex gap-4 mt-2">
+                    <a href="#" class="px-4 py-2 bg-gray-100 dark:bg-zinc-800 rounded-lg text-sm font-inter hover:bg-highlight hover:text-black transition-colors">LinkedIn</a>
+                    <a href="#" class="px-4 py-2 bg-gray-100 dark:bg-zinc-800 rounded-lg text-sm font-inter hover:bg-highlight hover:text-black transition-colors">Resume</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center pt-8 border-t border-gray-100 dark:border-gray-900">
+            <p class="text-neutral-500 font-antic tracking-widest text-xs uppercase">© 2026 Mohammed Nazeer S.D • Senior Medical Coder</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
